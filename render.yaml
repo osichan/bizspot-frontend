@@ -1,0 +1,12 @@
+services:
+  - type: static
+    name: bizspot-frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: REACT_APP_API_BASE_URL
+        value: https://bizspot-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
